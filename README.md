@@ -2,11 +2,11 @@
 
 「粒子 · 幻境」是一个单文件 3D 粒子手势交互网页（`粒子.html`）。页面用 Three\.js 渲染 45,000 个发光粒子，通过摄像头识别单手手势，让你用张手、单指滑动、双指旋转来操控粒子：缩放爆发、旋转视角、平面翻转；也可以在底部一键切换星云球、机械心、土星环、能量莲、黑洞五种形态。
 
-![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=Njc3MWE4ZWMxNGI3Zjg5MGIwNzkzMDIyN2EyNjkwMGRfNWIyOTdlNTI5NDdlZTA5YjFlZWE4YjQxNmU1ZGYzMThfSUQ6NzcyMDk4MDMyNzA1Nzc1NTExOV8xNzk3NjgwODU0OjE3OTc3NjcyNTRfVjM)
+![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=NjQ5Yjg3YzU1ODA3NmEzYTAxOTdlMDA1MjhhZDlkODJfODE4ZWM2NDFiMzk3MmZjMGQ2MzFiMTg3MTcwMGMwZmNfSUQ6NzcyMDk4MDMyNzA1Nzc1NTExOV8xNzk3NjgyMTQxOjE3OTc3Njg1NDFfVjM)
 
 ## 一、快速上手
 
-1. 用 Chrome 或 Edge 浏览器打开页面（需联网加载 Three\.js 与 MediaPipe 脚本）。
+1. 用 Chrome 或 Edge 浏览器打开页面，打开即用，3D 场景不依赖网络。
 
 2. 场景加载完成后自动进入，显示旋转的青色星云球，无需等待摄像头。
 
@@ -64,10 +64,13 @@
 ## 六、常见问题
 
 **页面一直停在 VISUAL CORE 加载画面？**
-v2\.2 已修复：场景就绪后立刻收起加载层，不再等摄像头；若 12 秒内 Three\.js / MediaPipe 脚本仍未加载完成，会在加载层直接显示超时提示，此时检查网络后刷新即可。
+v2\.3 已将 Three\.js 与全部界面样式内联进页面，打开不再请求任何外部脚本；场景初始化完成就收起加载层，不再等摄像头。只有浏览器不支持 WebGL 时才会停在加载层并显示超时提示。
 
 **点击开启摄像头没有反应或提示权限被拒？**
 在浏览器地址栏的站点权限中允许摄像头后重试；部分应用内嵌的预览窗口禁止访问摄像头，请把页面在系统浏览器（Chrome / Edge）中打开。
+
+**开启摄像头后一直显示 SEARCHING SIGNAL，手势没有反应？**
+首次开启需要先下载约 12MB 的手势识别模型，期间状态显示「LOADING HAND TRACKER\.\.\.」，下载完成后才会打开摄像头并开始识别；模型已优先改用 npmmirror 国内镜像，通常 1–2 秒完成。若摄像头已打开持续 4 秒仍未识别到手，页面会给出文字提示：请把手掌朝向镜头、完整放在画面中央，保证光线充足，距离 40–80 厘米，先张开五指再握拳测试缩放。若提示「TRACKER ERROR」，说明模型文件下载不完整，请关闭摄像头后重新开启。
 
 **手势识别不灵敏？**
 保持手部完整出现在镜头内，光线充足，手离镜头约 40–80 厘米；切换模式时先把动作做完整，稍作停顿再继续移动。
@@ -77,10 +80,11 @@ v2\.2 已修复：场景就绪后立刻收起加载层，不再等摄像头；�
 
 ## 七、技术说明
 
-- 单文件 HTML，CSS 与 JavaScript 内联；依赖通过 CDN 加载：Three\.js 0\.154（含 OrbitControls、EffectComposer、UnrealBloomPass 泛光后期）、MediaPipe Hands 手势识别、Tailwind CSS 样式。
+- 单文件 HTML，CSS 与 JavaScript 全部内联。Three\.js 0\.154（含 OrbitControls、EffectComposer、UnrealBloomPass 泛光后期）与界面样式已打包进文件，打开页面不请求任何外部脚本，离线也能运行。
 
 - 渲染：粒子使用径向渐变光晕贴图、加色混合与泛光，指数雾营造深空背景。
 
 - 交互：MediaPipe 输出 21 个手部关键点，通过指尖到手腕的距离判定手指是否伸直；旋转速度带阻尼衰减并限幅；所有位置与颜色变化均为逐帧插值。
 
-- 摄像头为可选能力，启动失败不影响 3D 场景；摄像头相关逻辑在 `startCamera` / `stopCamera` 中，可单独关闭自动启动。
+- 摄像头与手势识别为可选能力，启动失败不影响 3D 场景。MediaPipe Hands 不在打开时加载，只有点击「开启手势摄像头」后才按需从 CDN 获取（优先 npmmirror 国内镜像，失败自动回退 jsDelivr / unpkg）；相关逻辑在 startCamera / stopCamera 中。
+
