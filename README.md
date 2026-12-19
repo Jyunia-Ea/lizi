@@ -1,6 +1,6 @@
 # 粒子 · 幻境
 
-「粒子 · 幻境」是一个单文件 3D 粒子手势交互网页（`粒子.html`）。页面用 Three\.js 渲染 45,000 个发光粒子，通过摄像头识别单手手势，让你用张手、单指滑动、双指旋转来操控粒子：缩放爆发、旋转视角、平面翻转；也可以在底部一键切换星云球、机械心、土星环、能量莲、黑洞五种形态。
+「粒子 · 幻境」是一个单文件 3D 粒子手势交互网页,页面用 Three.js 渲染 45,000 个发光粒子，通过摄像头识别单手手势，让你用张手、单指滑动、双指旋转来操控粒子：缩放爆发、旋转视角、平面翻转；也可以在底部一键切换星云球、机械心、土星环、能量莲、黑洞五种形态。
 
 ![Image](https://internal-api-drive-stream.feishu.cn/space/api/box/stream/download/authcode/?code=NjQ5Yjg3YzU1ODA3NmEzYTAxOTdlMDA1MjhhZDlkODJfODE4ZWM2NDFiMzk3MmZjMGQ2MzFiMTg3MTcwMGMwZmNfSUQ6NzcyMDk4MDMyNzA1Nzc1NTExOV8xNzk3NjgyMTQxOjE3OTc3Njg1NDFfVjM)
 
